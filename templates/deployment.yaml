@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    project: roboshop
+    env: dev
+    tier: frontend
+spec:
+  replicas: {{ .Values.deployment.replicas }}
+  selector:
+    matchLabels:
+      project: roboshop
+      env: dev
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        env: dev
+        tier: frontend
+    spec:
+      containers:
+      - name: nginx
+        image: nginx {{ .Values.deployment.imageVersion }}
+        ports:
+        - containerPort: 80

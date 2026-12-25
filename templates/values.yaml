@@ -1,0 +1,6 @@
+deployment:
+  replicas: 2
+  imageVersion: latest
+
+service:
+  type: NodePort

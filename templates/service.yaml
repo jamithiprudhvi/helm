@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: nginx-np
 spec:
-  type: {{ .Values.service.type }}
+  type: {{ .Values.service.type | default "ClusterIP" }}
   selector:
     environment: dev
     project: roboshop
